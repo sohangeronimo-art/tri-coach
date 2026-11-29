@@ -273,6 +273,7 @@ const ICON = {
   swim:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M2 16c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0"/><path d="M2 20c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0"/><circle cx="16.5" cy="6" r="2" fill="currentColor" stroke="none"/><path d="M5 13l5-5 3 3 3-1"/></svg>',
   bike:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/><path d="M5.5 16.5l4-7h6l3 7M9.5 9.5l3 7h-7M13 6h3"/></svg>',
   run:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="4.5" r="2" fill="currentColor" stroke="none"/><path d="M6 21l4-6 3 2 1-5 3 3h3M8 9l4-2 3 2"/><path d="M13 12l-3 3"/></svg>',
+  snow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20l7-11 4 6 3-4 6 9z"/><path d="M7.5 11.5l1.5 1 1.5-1"/></svg>',
   strength:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/></svg>',
   race:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>',
 };
@@ -428,7 +429,7 @@ function viewToday(){
   let dayBody;
   if (ss.length) dayBody = `<div class="sess-list">${ss.map(sessCard).join("")}</div>`;
   else if (sel < D.weeks[0].start) dayBody = `<div class="empty">Plan starts ${fmtDay(D.weeks[0].start)}.</div>`;
-  else dayBody = `<div class="empty">Rest day. Eat well, sleep long.</div>`;
+  else dayBody = `<div class="empty">${awayLabel(sel) ? esc(awayLabel(sel)) + ". Nothing planned." : "Rest day. Eat well, sleep long."}</div>`;
 
   const planNote = t < D.plan_start ? `<div class="demo">Plan starts ${fmtDay(D.plan_start)}. Showing week 1.</div>` : "";
 
@@ -485,7 +486,7 @@ function viewToday(){
       ${stats ? `<div class="stats">${stats}</div>` : ""}</section>`;
 }
 
-const STIM_C = {recovery:"var(--swim)", base:"var(--swim)", tempo:"var(--bike)", threshold:"var(--run)", vo2:"var(--bad)", anaerobic:"var(--bad)", strength:"var(--strength)"};
+const STIM_C = {snow:"var(--strength)", recovery:"var(--swim)", base:"var(--swim)", tempo:"var(--bike)", threshold:"var(--run)", vo2:"var(--bad)", anaerobic:"var(--bad)", strength:"var(--strength)"};
 const ZC = ["var(--swim)","var(--swim)","var(--bike)","var(--run)","var(--bad)"];
 const ago = dateISO => { const d = Math.round((pd(effToday()) - pd(dateISO)) / 864e5); return d <= 0 ? "Today" : d === 1 ? "Yesterday" : `${d} days ago` };
 
@@ -505,7 +506,7 @@ function recentSection(){
       ${O.notes?.length ? `<ul class="ov-notes">${O.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul>` : ""}
     </div>
     <div class="sess-list">${R.activities.map(a => `<button class="act" data-aid="${esc(a.id)}">
-      <span class="glyph" style="--c:${sportVar(a.sport === "other" ? "strength" : a.sport)}">${ICON[a.sport] || ICON.strength}</span>
+      <span class="glyph" style="--c:${sportVar(["other","snow"].includes(a.sport) ? "strength" : a.sport)}">${ICON[a.sport] || ICON.strength}</span>
       <span style="min-width:0"><span class="act-name">${esc(a.name)}</span>
         <span class="act-meta">${ago(a.date)} · ${esc(a.stats.filter(s => ["Distance","Time","Pace","Speed","Power"].includes(s.label)).slice(0, 3).map(s => s.value).join(" · "))}</span></span>
       <span class="stim" style="--c:${STIM_C[a.stimulus] || "var(--muted)"}">${esc(a.stimulus_name)}</span></button>`).join("")}</div>
@@ -519,7 +520,7 @@ function activitySheet(id){
   const z = a.zones, zt = z ? z.reduce((p, q) => p + q, 0) : 0;
   const rec = a.recovery_hours;
   el.innerHTML = `<div class="sheet" tabindex="-1" role="dialog" aria-modal="true" aria-label="${esc(a.name)}"><div class="grab"></div>
-    <div><span class="label" style="color:${sportVar(a.sport === "other" ? "strength" : a.sport)}">${esc(a.sport)} · ${fmtDay(a.date)}${a.start ? " · " + esc(a.start.slice(11, 16)) : ""}</span>
+    <div><span class="label" style="color:${sportVar(["other","snow"].includes(a.sport) ? "strength" : a.sport)}">${esc(a.sport)} · ${fmtDay(a.date)}${a.start ? " · " + esc(a.start.slice(11, 16)) : ""}</span>
       <h3>${esc(a.name)}</h3></div>
     <div><span class="stim" style="--c:${STIM_C[a.stimulus] || "var(--muted)"}">${esc(a.stimulus_name)}</span>
       <p class="what" style="margin:8px 0 0">${esc(a.what_it_did)}</p>
@@ -536,6 +537,7 @@ function activitySheet(id){
   $(".sheet", el).focus({preventScroll:true});
 }
 
+const awayLabel = d => { const b = (D.away || []).find(b => b.from <= d && d <= b.to); return b ? b.label : "" };
 const fmt1 = v => v == null ? "–" : Math.round(v);
 const lastHist = k => D.history?.length ? D.history.at(-1)[k] : null;
 
@@ -552,12 +554,12 @@ function viewPlan(){
     ${weekIdx !== cur ? `<button class="chip-btn" data-wkgo="${cur}">Back to this week</button>` : ""}
     <div class="wk-meta"><span class="phase">${esc(w.phase_name)}</span>${w.recovery ? `<span class="tag plain">Recovery</span>` : ""}${w.test_week ? `<span class="tag plain">Test week</span>` : ""}
       <span class="num">${w.planned_hours}h planned${w.done_hours ? ` · ${w.done_hours}h done` : ""}</span></div>
-    <p class="explain" style="margin:0">${esc(w.focus)}</p>
+    <p class="explain" style="margin:0">${esc(w.focus)}${w.away_labels?.length ? ` Away: ${esc(w.away_labels.join(", "))}.` : ""}</p>
     <div>${days.map(d => { const ss = SBD[d] || []; const dd = pd(d);
       return `<div class="plan-day ${d === t ? "today" : ""}"><div class="pd"><span>${DOW[dd.getDay()]}</span><b class="num">${dd.getDate()}</b></div>
         <div class="items">${ss.length ? ss.map(s => `<button class="mini" style="--c:${sportVar(s.sport)}" data-sid="${esc(s.id)}">
           <span style="min-width:0"><b>${esc(s.title)}</b><span>${esc(sessMeta(s))}</span></span>${sessTag(s)}</button>`).join("")
-          : `<div class="rest">Rest</div>`}</div></div>` }).join("")}</div>
+          : `<div class="rest">${esc(awayLabel(d) || "Rest")}</div>`}</div></div>` }).join("")}</div>
   </section>`;
 }
 

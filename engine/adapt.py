@@ -294,6 +294,8 @@ class Engine:
             return
         self.fired.add(key)
         prev = [w for w in self.base["weeks"] if w["index"] in (week["index"] - 1, week["index"] - 2)]
+        if week.get("reentry") or any(w.get("away_days", 0) >= 3 for w in prev):
+            return  # coming back from a trip: the plan already eases this week, so last week's numbers mean nothing
         comps = []
         for w in prev:
             ss = [s for s in live if w["start"] <= s["date"] <= w["end"]]

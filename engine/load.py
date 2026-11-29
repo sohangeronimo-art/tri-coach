@@ -10,6 +10,10 @@ def activity_tss(a, base):
     sport = a.get("sport")
     ftp = base.get("bike_ftp_w")
 
+    if sport == "snow":
+        # A resort day is mostly lifts and stops; HR-based TSS would overstate it. Flat, conservative estimate.
+        return min(150, round(hours * 25)), "snow day estimate"
+
     if a.get("tss_device"):
         return round(a["tss_device"]), "device"
 

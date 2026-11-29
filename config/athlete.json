@@ -22,20 +22,20 @@
     "notes": "CSS from stated ~1:45/100m. Run threshold estimated from a 10k at 5:40/km (upper Z3); Garmin now supplies threshold pace + HR. FTP from the first FTP test."
   },
   "volume": {
-    "start_hours": 6.5,
+    "start_hours": 5.5,
     "peak_hours": 10.5
   },
   "body": {
     "start_kg": 79,
     "goal_kg": 75,
     "goal_by": "2027-01-31",
-    "note": "Cut during the low-volume Dec–Jan block, then eat to fuel training from the ramp."
+    "note": "Cut during the low-volume block, then eat to fuel training from the ramp."
   },
   "schedule_confirmed": false,
   "rest_day": "Sat",
   "low_frequency": {
-    "until": "2027-01-24",
-    "note": "Dec + Jan: max 4 training days a week (busy social stretch). Doubles on Mon/Tue (days off work). Full plan from Mon 25 Jan.",
+    "until": "2027-02-08",
+    "note": "Dec to mid-Feb: max 4 training days a week around the NYE festival, Dolomites and Thailand. Week of 8 Feb is a re-entry week; full plan from Mon 15 Feb.",
     "hours": [
       4.5,
       5.5
@@ -92,7 +92,38 @@
       "run_brick"
     ]
   },
-  "blocked_dates": [],
+  "blocked_dates": [
+    {
+      "from": "2026-12-31",
+      "to": "2027-01-01",
+      "mode": "off",
+      "label": "NYE festival"
+    },
+    {
+      "from": "2027-01-03",
+      "to": "2027-01-20",
+      "mode": "off",
+      "label": "Dolomites: snowboarding"
+    },
+    {
+      "from": "2027-01-28",
+      "to": "2027-01-31",
+      "mode": "off",
+      "label": "Thailand: festival with the band"
+    },
+    {
+      "from": "2027-02-01",
+      "to": "2027-02-08",
+      "mode": "no_bike",
+      "label": "Thailand: runs, swims, strength only"
+    },
+    {
+      "from": "2027-02-09",
+      "to": "2027-02-09",
+      "mode": "off",
+      "label": "Flying home"
+    }
+  ],
   "blocked_dates_note": "Add trips / exam weeks here as {\"from\": \"YYYY-MM-DD\", \"to\": \"YYYY-MM-DD\", \"mode\": \"off\" | \"run_only\" | \"no_pool\", \"label\": \"...\"}. The plan reshapes around them.",
   "volume_note": "Hours are swim/bike/run only. Strength (2 × 40–45 min through Feb, then 1 × 30 min) is on top."
 }

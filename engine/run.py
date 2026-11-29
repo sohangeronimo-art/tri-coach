@@ -151,6 +151,7 @@ def _main(argv, stage):
         form=res["form"],
         wellness=wellness,
         body=cfg.get("body"),
+        away=cfg.get("blocked_dates", []),
         recent=recent,
         weights=[{"date": k, "kg": v["weight_kg"]} for k, v in sorted(state.get("wellness", {}).items())
                  if v.get("weight_kg") and k >= (dt.date.fromisoformat(cfg["plan_start"]) - dt.timedelta(days=60)).isoformat()],

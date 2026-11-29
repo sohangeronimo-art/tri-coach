@@ -441,10 +441,19 @@ def build_plan(cfg, baselines=None):
             hours *= 0.7
         if i == 0:
             hours *= 0.9
+        week_days = [wstart + dt.timedelta(days=k) for k in range(7)]
+        blocked_days = sum(1 for d_ in week_days if (_blocked(cfg, d_) or {}).get("mode", "off") == "off" and _blocked(cfg, d_))
+        prev_days = [wstart - dt.timedelta(days=k) for k in range(1, 8)]
+        away_before = sum(1 for d_ in prev_days if _blocked(cfg, d_))
+        reentry = away_before >= 5 and blocked_days < 5 and ph not in ("taper", "race")
+        if reentry:
+            hours *= 0.75
 
         name, focus = PHASE_INFO[ph]
         week = dict(index=i + 1, start=wstart.isoformat(), end=(wstart + dt.timedelta(days=6)).isoformat(),
-                    phase=ph, phase_name=name, focus=("Recovery week — absorb the work" if rec else focus),
+                    phase=ph, phase_name=name,
+                    focus=("Re-entry week after time away: everything a notch easier" if reentry
+                           else "Recovery week — absorb the work" if rec else focus),
                     recovery=rec, test_week=test, planned_hours=round(hours, 1))
 
         if ph == "race":
@@ -496,7 +505,7 @@ def build_plan(cfg, baselines=None):
             if blk:
                 mode = blk.get("mode", "off")
                 if mode == "off" or (mode == "run_only" and s["sport"] not in ("run", "strength")) or \
-                        (mode == "no_pool" and s["sport"] == "swim"):
+                        (mode == "no_pool" and s["sport"] == "swim") or (mode == "no_bike" and s["sport"] == "bike"):
                     continue
             kept.append(s)
         for s in kept:
@@ -507,6 +516,14 @@ def build_plan(cfg, baselines=None):
         week["planned_tss"] = sum(s["tss"] for s in kept)
         week["planned_hours"] = round(sum(s["duration_min"] for s in kept) / 60, 1)
         week["training_days"] = len({s["date"] for s in kept})
+        week["away_days"] = sum(1 for d_ in week_days if _blocked(cfg, d_))
+        week["reentry"] = reentry
+        labels = []
+        for d_ in week_days:
+            b_ = _blocked(cfg, d_)
+            if b_ and b_.get("label") and b_["label"] not in labels:
+                labels.append(b_["label"])
+        week["away_labels"] = labels
         weeks.append(week)
         sessions.extend(kept)
 

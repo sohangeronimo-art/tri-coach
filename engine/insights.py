@@ -22,6 +22,8 @@ STIMULUS = {
     "vo2":       ("VO2 max", "Raises your ceiling, the top-end aerobic power everything else sits under. High cost; "
                              "1–2 a week at most."),
     "anaerobic": ("Anaerobic", "Short, very hard efforts. Sharpens speed and surges, but small direct value for an Olympic-distance race."),
+    "snow":      ("Snow day", "Long low-intensity day with lots of eccentric leg work: real fatigue for your quads and calves, "
+                              "little direct swim/bike/run fitness. Counted at a conservative flat load."),
     "strength":  ("Strength", "Stronger tendons and muscles: fewer injuries, better economy late in the run, and it holds onto muscle "
                               "while you're cutting weight."),
 }
@@ -46,6 +48,8 @@ def hm(sec):
 def stimulus(a):
     if a["sport"] == "strength":
         return "strength", "type"
+    if a["sport"] == "snow":
+        return "snow", "type"
     if a.get("te_label") and TE_LABEL.get(str(a["te_label"]).upper()):
         return TE_LABEL[str(a["te_label"]).upper()], "Garmin training effect"
     z = a.get("zones")
@@ -275,7 +279,7 @@ def ai_read(a, read, ctx, cache, log):
 
 
 def build(state, sessions, base, cfg, today, history, log):
-    acts = [a for a in state.get("activities", []) if a["sport"] in ("swim", "bike", "run", "strength", "other")]
+    acts = [a for a in state.get("activities", []) if a["sport"] in ("swim", "bike", "run", "strength", "snow", "other")]
     acts.sort(key=lambda a: a["start"], reverse=True)
     ctl = history[-1]["ctl"] if history else None
     cache = state.setdefault("ai_reads", {})

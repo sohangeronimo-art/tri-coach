@@ -16,12 +16,15 @@ GARMIN_SPORT = {
     "gravel_cycling": "bike", "mountain_biking": "bike", "cyclocross": "bike", "bmx": "bike",
     "lap_swimming": "swim", "open_water_swimming": "swim", "swimming": "swim",
     "strength_training": "strength", "indoor_cardio": "strength", "hiit": "strength",
+    "resort_snowboarding": "snow", "backcountry_snowboarding": "snow", "snowboarding": "snow",
+    "resort_skiing_snowboarding": "snow", "resort_skiing_snowboarding_ws": "snow", "resort_skiing": "snow",
+    "backcountry_skiing": "snow", "skate_skiing": "snow", "cross_country_skiing": "snow",
 }
 
 STRAVA_SPORT = {
     "Run": "run", "TrailRun": "run", "VirtualRun": "run",
     "Ride": "bike", "VirtualRide": "bike", "GravelRide": "bike", "MountainBikeRide": "bike", "EBikeRide": "bike",
-    "Swim": "swim", "WeightTraining": "strength", "Workout": "strength", "Crossfit": "strength",
+    "Swim": "swim", "Snowboard": "snow", "AlpineSki": "snow", "BackcountrySki": "snow", "WeightTraining": "strength", "Workout": "strength", "Crossfit": "strength",
 }
 
 
